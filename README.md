@@ -10,8 +10,6 @@ Gambar menunjukkan relasi data dan hak akses pengguna. Klik gambar untuk memperb
 
 ![Use case backend](docs/Use_Case_LabGear.png)
 
-**Penyesuaian yang diusulkan terhadap SRS v1.0** — PostgreSQL menggantikan MySQL agar sejalan dengan PWS. Catatan inspeksi yang semula berupa satu kolom di loans menjadi tabel tersendiri agar setiap catatan bisa dicari, diedit dan dihapus saat verifikasi. API key, sesi dan riwayat chat memakai tabel pendukung. File lokal Android tetap terpisah. SRS asli belum diubah. Pastikan penyesuaian ini diterima sebelum pengumpulan.
-
 ## 2. Menjalankan contoh lengkap di Windows
 
 1. Gunakan Node.js 22 atau lebih baru, PostgreSQL lokal dan pgAdmin. Ekstrak ZIP ke folder latihan. Buka folder yang berisi package.json di VS Code.
@@ -65,11 +63,11 @@ Gunakan POST /api/auth/login. Klik Try it out, isi email dan ganti password cont
 
 Isi bagian ini dengan tanggal dan hasil kerja aktual. Lihat [panduan Git](docs/PROGRES.md). PWS mensyaratkan sedikitnya 25 commit bertahap dan pembaruan README setiap minggu.
 
-### Minggu 1 — [tanggal awal hingga akhir]
+### Minggu 1 
 
 - **[Fitur yang sudah dikerjakan]** (`<hash git>`) — [perubahan yang kamu buat dan hasil uji].
 - **Bukti** — [tautan screenshot tanpa token atau password].
-- **Kendala dan tindak lanjut** — [isi sesuai kondisi].
+- **Kendala dan tindak lanjut**.
 
 Salin format ini untuk minggu berikutnya. Bagian ini masih berupa template.
 
