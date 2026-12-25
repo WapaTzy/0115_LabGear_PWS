@@ -61,8 +61,6 @@ Gunakan POST /api/auth/login. Klik Try it out, isi email dan ganti password cont
 
 ## 4. Progress Mingguan (Weekly Progress)
 
-Isi bagian ini dengan tanggal dan hasil kerja aktual. Lihat [panduan Git](docs/PROGRES.md). PWS mensyaratkan sedikitnya 25 commit bertahap dan pembaruan README setiap minggu.
-
 ### Minggu 1 
 
 - **[Fitur yang sudah dikerjakan]** (`<hash git>`) — [perubahan yang kamu buat dan hasil uji].
