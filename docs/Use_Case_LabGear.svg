@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1240" viewBox="0 0 1660 1240">
+<rect x="0" y="0" width="1660" height="1240" rx="0" fill="#f4f7fa" stroke="none" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="700" x="60" y="55" fill="#05786e" text-anchor="start">LABGEAR     /     LABORATORIUM INFORMATIKA UMY</text>
+<text font-family="DejaVu Sans" font-size="42" font-weight="700" x="60" y="119" fill="#132d42" text-anchor="start">Use case layanan LabGear</text>
+<text font-family="DejaVu Sans" font-size="21" font-weight="400" x="60" y="163" fill="#132d42" text-anchor="start">Hak akses pengguna berlaku pada setiap permintaan. Aplikasi eksternal hanya dapat membaca katalog dengan API key.</text>
+<rect x="365" y="202" width="925" height="987" rx="18" fill="white" stroke="#b8cdd8" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="21" font-weight="700" x="827" y="242" fill="#132d42" text-anchor="middle">Sistem LabGear</text>
+<circle cx="165" cy="452" r="17" stroke="#163c56" stroke-width="4" fill="none"/>
+<path d="M165 469 v48 m-34 -32 h68 M137 550 l28 -33 28 33" stroke="#163c56" fill="none" stroke-width="4" stroke-linejoin="round"/>
+<text font-family="DejaVu Sans" font-size="22" font-weight="700" x="165" y="586" fill="#132d42" text-anchor="middle">Mahasiswa</text>
+<circle cx="1484" cy="628" r="17" stroke="#163c56" stroke-width="4" fill="none"/>
+<path d="M1484 645 v48 m-34 -32 h68 M1456 726 l28 -33 28 33" stroke="#163c56" fill="none" stroke-width="4" stroke-linejoin="round"/>
+<text font-family="DejaVu Sans" font-size="22" font-weight="700" x="1484" y="762" fill="#132d42" text-anchor="middle">Laboran</text>
+<circle cx="165" cy="1033" r="17" stroke="#163c56" stroke-width="4" fill="none"/>
+<path d="M165 1050 v48 m-34 -32 h68 M137 1131 l28 -33 28 33" stroke="#163c56" fill="none" stroke-width="4" stroke-linejoin="round"/>
+<text font-family="DejaVu Sans" font-size="22" font-weight="700" x="165" y="1167" fill="#132d42" text-anchor="middle">Aplikasi eksternal</text>
+<circle cx="1484" cy="1033" r="17" stroke="#163c56" stroke-width="4" fill="none"/>
+<path d="M1484 1050 v48 m-34 -32 h68 M1456 1131 l28 -33 28 33" stroke="#163c56" fill="none" stroke-width="4" stroke-linejoin="round"/>
+<text font-family="DejaVu Sans" font-size="22" font-weight="700" x="1484" y="1167" fill="#132d42" text-anchor="middle">OpenRouter</text>
+<path d="M199 485 L595 302 M1450 661 L1065 302" stroke="#607f90" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="830" cy="302" rx="235" ry="48" fill="#e6f5f1" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="830" y="309" fill="#132d42" text-anchor="middle">Login dan kelola profil</text>
+<path d="M199 485 L595 424 M1450 661 L1065 424" stroke="#607f90" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="830" cy="424" rx="235" ry="48" fill="#e6f5f1" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="830" y="431" fill="#132d42" text-anchor="middle">Cari dan lihat alat</text>
+<path d="M199 485 L595 546 M1450 661 L1065 546" stroke="#607f90" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="830" cy="546" rx="235" ry="48" fill="#e6f5f1" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="830" y="553" fill="#132d42" text-anchor="middle">Kelola API key pribadi</text>
+<path d="M199 485 L595 668 M1450 661 L1065 668" stroke="#607f90" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="830" cy="668" rx="235" ry="48" fill="#e6f5f1" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="830" y="675" fill="#132d42" text-anchor="middle">Tanya asisten dan lihat riwayat</text>
+<path d="M199 485 L403 795 M1450 661 L1257 795" stroke="#607f90" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="600" cy="795" rx="197" ry="48" fill="#eff5fa" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="600" y="802" fill="#132d42" text-anchor="middle">Daftar akun mahasiswa</text>
+<ellipse cx="1060" cy="795" rx="197" ry="48" fill="#eff5fa" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="1060" y="802" fill="#132d42" text-anchor="middle">Aktivasi dan kelola akun</text>
+<path d="M199 485 L403 907 M1450 661 L1257 907" stroke="#607f90" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="600" cy="907" rx="197" ry="48" fill="#eff5fa" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="600" y="902" fill="#132d42" text-anchor="middle">Ajukan, ubah, batalkan</text>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="600" y="926" fill="#132d42" text-anchor="middle">dan lihat tiket sendiri</text>
+<ellipse cx="1060" cy="907" rx="197" ry="48" fill="#eff5fa" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="1060" y="914" fill="#132d42" text-anchor="middle">Kelola kategori dan alat</text>
+<path d="M199 485 L403 1019 M1450 661 L1257 1019" stroke="#607f90" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="600" cy="1019" rx="197" ry="48" fill="#eff5fa" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="600" y="1014" fill="#132d42" text-anchor="middle">Tunjukkan QR dan</text>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="600" y="1038" fill="#132d42" text-anchor="middle">unggah foto bukti</text>
+<ellipse cx="1060" cy="1019" rx="197" ry="48" fill="#eff5fa" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="1060" y="1014" fill="#132d42" text-anchor="middle">Periksa tiket, serahkan</text>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="1060" y="1038" fill="#132d42" text-anchor="middle">atau tolak peminjaman</text>
+<path d="M199 1066 L403 1131 M1450 661 L1257 1131" stroke="#607f90" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="600" cy="1131" rx="197" ry="48" fill="#eff5fa" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="600" y="1138" fill="#132d42" text-anchor="middle">Baca katalog eksternal</text>
+<ellipse cx="1060" cy="1131" rx="197" ry="48" fill="#eff5fa" stroke="#39748a" stroke-width="2"/>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="1060" y="1126" fill="#132d42" text-anchor="middle">Catat inspeksi dan</text>
+<text font-family="DejaVu Sans" font-size="19" font-weight="400" x="1060" y="1150" fill="#132d42" text-anchor="middle">selesaikan pengembalian</text>
+<path d="M1450 1066 L1360 1066 V730 H1065 L1030 693" stroke="#068675" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="DejaVu Sans" font-size="16" font-weight="400" x="1374" y="958" fill="#08786f" text-anchor="start">opsional</text>
+</svg>
