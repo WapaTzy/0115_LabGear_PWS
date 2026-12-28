@@ -1,8 +1,6 @@
-const fs = require('node:fs/promises')
-const path = require('node:path')
+const storage = require('../services/storage')
 const { db, Loan, Equipment } = require('../models')
 const { id, check, str, secret } = require('../services/util')
-const directory = path.resolve('uploads')
 async function transaction(req, res, action) {
   let file
   try {
@@ -33,12 +31,8 @@ async function transaction(req, res, action) {
         const png = b?.subarray(0, 8).toString('hex') === '89504e470d0a1a0a'
         check(jpg || png, 400, 'Bukti harus JPG atau PNG.')
         const name = secret() + (jpg ? '.jpg' : '.png')
-        await fs.mkdir(directory, { recursive: true })
-        await fs.writeFile(path.join(directory, name), b, {
-          flag: 'wx',
-          mode: 0o600,
-        })
-        file = path.join(directory, name)
+        await storage.save(name, b)
+        file = name
         Object.assign(patch, {
           status: 'MENUNGGU_VERIFIKASI',
           return_photo_url: name,
@@ -79,7 +73,7 @@ async function transaction(req, res, action) {
     })
     res.json(result)
   } catch (e) {
-    if (file) await fs.unlink(file).catch(() => {})
+    if (file) await storage.remove(file).catch(() => console.error('Pembersihan foto gagal.'))
     throw e
   }
 }
@@ -89,7 +83,9 @@ async function download(req, res) {
   const loan = await Loan.findOne({ where })
   check(loan?.return_photo_url, 404, 'Foto tidak tersedia.')
   res.set('Cache-Control', 'private, no-store')
-  res.sendFile(path.basename(loan.return_photo_url), { root: directory })
+  const name = loan.return_photo_url
+  const bytes = await storage.read(name)
+  res.type(name.endsWith('.png') ? 'image/png' : 'image/jpeg').send(bytes)
 }
 async function lookup(req, res) {
   const loan = await Loan.findOne({

@@ -3,7 +3,7 @@
   "info": {
     "version": "1.0.0",
     "title": "LabGear / PWS",
-    "description": "Uji lokal • Login dengan akun demo, salin access_token ke Authorize tanpa awalan Bearer. Untuk katalog eksternal gunakan X-API-Key. ID dalam contoh perlu disesuaikan."
+    "description": "Uji API • Login dengan akun demo, salin access_token ke Authorize tanpa awalan Bearer. Untuk katalog eksternal gunakan X-API-Key. ID dalam contoh perlu disesuaikan."
   },
   "components": {
     "securitySchemes": {
@@ -3627,7 +3627,7 @@
     },
     "/api/loans/{id}/return-proof": {
       "post": {
-        "summary": "Unggah foto maksimal 5 MB",
+        "summary": "Unggah foto maksimal 4 MB",
         "tags": [
           "loans"
         ],
