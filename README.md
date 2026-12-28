@@ -30,7 +30,7 @@ npm.cmd run db:init
 npm.cmd start
 ```
 
-6. Buka [health](http://127.0.0.1:3000/api/health) untuk melihat `{"status":"ok","database":"connected"}`. Buka [Swagger UI](http://127.0.0.1:3000/api-docs/) dan [OpenAPI JSON](http://127.0.0.1:3000/openapi.json). Hentikan server dengan Ctrl+C.
+6. Buka [health](http://127.0.0.1:5000/api/health) untuk melihat `{"status":"ok","database":"connected"}`. Buka [Swagger UI](http://127.0.0.1:5000/api-docs/) dan [OpenAPI JSON](http://127.0.0.1:5000/openapi.json). Hentikan server dengan Ctrl+C.
 7. Di pgAdmin, pilih db_labgear → Schemas → public → Tables → Refresh. Periksa tiga alat dengan Query Tool.
 
 ```sql
@@ -53,7 +53,7 @@ Gunakan POST /api/auth/login. Klik Try it out, isi email dan ganti password cont
 - **Katalog.** GET /api/equipments?search=Router untuk menemukan id alat. Semua ID pada contoh perlu disesuaikan. Daftar dibatasi 100 baris. Setiap modul utama mendukung POST, GET, PUT, DELETE dan GET dengan parameter search. String kosong ditolak pada bidang wajib.
 - **Peminjaman.** Mahasiswa mengirim POST /api/loans dengan equipment_id dari katalog, quantity 2, loan_date saat ini, due_date setelahnya dan purpose. Gunakan tanggal ISO 8601 yang masih berlaku. Simpan id dan ticket_code dari respons. Hanya pengajuan MENUNGGU_PERSETUJUAN yang boleh diedit atau dibatalkan pemilik.
 - **Serah terima.** Laboran mencari GET /api/loans/ticket/{code}, lalu PATCH /api/loans/{id}/approve dengan ticket_code di JSON. QR di Android nantinya mewakili kode tersebut. GET ulang katalog. Stok demo router berubah dari 3 menjadi 1. Ulangi approve untuk mengecek respons 409. Alternatif penolakan memakai PATCH /api/loans/{id}/reject.
-- **Pengembalian.** Mahasiswa mengunggah JPG/PNG maksimal 5 MB melalui POST /api/loans/{id}/return-proof dengan form-data photo. Laboran memeriksa GET pada jalur yang sama, mengisi POST /api/inspections dengan loan_id dan note, lalu PATCH /api/loans/{id}/complete. Stok kembali 3. Setelah selesai, catatan terkunci.
+- **Pengembalian.** Mahasiswa mengunggah JPG/PNG maksimal 4 MB melalui POST /api/loans/{id}/return-proof dengan form-data photo. Laboran memeriksa GET pada jalur yang sama, mengisi POST /api/inspections dengan loan_id dan note, lalu PATCH /api/loans/{id}/complete. Stok kembali 3. Setelah selesai, catatan terkunci.
 - **Akun.** Registrasi mandiri selalu menghasilkan mahasiswa nonaktif. Laboran dapat mengaktifkan melalui PUT /api/users/{id} dengan `{"is_active":true}`. Perubahan password mengakhiri sesi. Access token berlaku 15 menit dan refresh token berlaku 7 hari. POST /api/auth/refresh merotasi kedua token.
 - **API key.** POST /api/keys dengan `{"label":"Demo"}` menggunakan JWT. Salin api_key sekali saja ke Authorize → ApiKey. Coba GET /api/external/equipments. Akses terbatas pada katalog. DELETE /api/keys/{id} mencabut key. Uji ulang untuk memperoleh 401.
 - **Asisten.** POST /api/chatbot/chat dengan `{"question":"Ada router?"}`, `{"question":"Pinjaman saya"}` atau `{"question":"Stok menipis"}`. Ringkasan stok menipis hanya untuk laboran. Riwayat hanya dapat diakses pemilik. Tanpa konfigurasi tambahan, jawaban memakai aturan lokal dan data PostgreSQL.
@@ -61,13 +61,58 @@ Gunakan POST /api/auth/login. Klik Try it out, isi email dan ganti password cont
 
 ## 4. Progress Mingguan (Weekly Progress)
 
-### Minggu 1 
+Riwayat pengembangan berdasarkan commit Git yang tercatat.
 
-- **[Fitur yang sudah dikerjakan]** (`<hash git>`) — [perubahan yang kamu buat dan hasil uji].
-- **Bukti** — [tautan screenshot tanpa token atau password].
-- **Kendala dan tindak lanjut**.
+### Minggu 1 - 2026-12-21
 
-Salin format ini untuk minggu berikutnya. Bagian ini masih berupa template.
+- **Inisialisasi proyek backend LabGear dan dokumentasi awal** ([0005e5f](https://github.com/WapaTzy/0115_LabGear_PWS/commit/0005e5f)) - 2026-12-25
+- **Menambahkan rancangan ERD dan Use Case Diagram LabGear** ([e12f655](https://github.com/WapaTzy/0115_LabGear_PWS/commit/e12f655)) - 2026-12-25
+- **Menambahkan dependensi Node.js dan Express untuk backend LabGear** ([1cfcfbb](https://github.com/WapaTzy/0115_LabGear_PWS/commit/1cfcfbb)) - 2026-12-25
+- **Revise README for SRS adjustments and progress format** ([7e24630](https://github.com/WapaTzy/0115_LabGear_PWS/commit/7e24630)) - 2026-12-25
+- **Update README to remove weekly progress instructions** ([e10821e](https://github.com/WapaTzy/0115_LabGear_PWS/commit/e10821e)) - 2026-12-25
+
+### Minggu 2 - 2026-12-28
+
+- **Menambahkan konfigurasi variabel lingkungan dan pengaturan awal aplikasi** ([bd97118](https://github.com/WapaTzy/0115_LabGear_PWS/commit/bd97118)) - 2026-12-28
+- **Menghubungkan database PostgreSQL menggunakan Sequelize** ([aa7d996](https://github.com/WapaTzy/0115_LabGear_PWS/commit/aa7d996)) - 2026-12-28
+- **Membuat struktur tabel dan batasan relasi database LabGear** ([1a87af3](https://github.com/WapaTzy/0115_LabGear_PWS/commit/1a87af3)) - 2026-12-28
+- **Membuat model dan relasi antar tabel menggunakan Sequelize** ([5dd95bd](https://github.com/WapaTzy/0115_LabGear_PWS/commit/5dd95bd)) - 2026-12-28
+- **Menambahkan data awal mahasiswa, laboran dan inventaris laboratorium** ([0f783e6](https://github.com/WapaTzy/0115_LabGear_PWS/commit/0f783e6)) - 2026-12-28
+- **Menambahkan fungsi validasi data dan utilitas aplikasi** ([abf19b2](https://github.com/WapaTzy/0115_LabGear_PWS/commit/abf19b2)) - 2026-12-28
+- **Menerapkan registrasi, login, logout dan pembaruan token pengguna** ([273a3d2](https://github.com/WapaTzy/0115_LabGear_PWS/commit/273a3d2)) - 2026-12-28
+- **Menerapkan autentikasi JWT dan pembatasan hak akses berdasarkan peran** ([e1ad165](https://github.com/WapaTzy/0115_LabGear_PWS/commit/e1ad165)) - 2026-12-28
+- **Menerapkan fitur CRUDS pengguna, kategori, peralatan, peminjaman dan inspeksi** ([a4d7654](https://github.com/WapaTzy/0115_LabGear_PWS/commit/a4d7654)) - 2026-12-28
+- **Menerapkan validasi peminjaman, pengembalian dan perubahan stok peralatan** ([0f11873](https://github.com/WapaTzy/0115_LabGear_PWS/commit/0f11873)) - 2026-12-28
+- **Mengembangkan chatbot LabGear untuk memberikan informasi inventaris dan peminjaman** ([86daf28](https://github.com/WapaTzy/0115_LabGear_PWS/commit/86daf28)) - 2026-12-28
+- **Mengintegrasikan seluruh endpoint REST API dengan server Express** ([3170234](https://github.com/WapaTzy/0115_LabGear_PWS/commit/3170234)) - 2026-12-28
+- **Menambahkan dokumentasi seluruh endpoint menggunakan OpenAPI** ([b4f0932](https://github.com/WapaTzy/0115_LabGear_PWS/commit/b4f0932)) - 2026-12-28
+- **Mengintegrasikan Swagger UI untuk dokumentasi dan pengujian API** ([68cc3d5](https://github.com/WapaTzy/0115_LabGear_PWS/commit/68cc3d5)) - 2026-12-28
+- **Menambahkan pengujian unit untuk fungsi validasi dan utilitas** ([9bc67b7](https://github.com/WapaTzy/0115_LabGear_PWS/commit/9bc67b7)) - 2026-12-28
+- **Menambahkan pengujian integrasi seluruh fitur utama backend LabGear** ([72fdb0c](https://github.com/WapaTzy/0115_LabGear_PWS/commit/72fdb0c)) - 2026-12-28
+- **Menambahkan panduan pengerjaan dan progres pengembangan LabGear** ([32f1360](https://github.com/WapaTzy/0115_LabGear_PWS/commit/32f1360)) - 2026-12-28
+- **Menambahkan pengujian dokumentasi OpenAPI dan konfigurasi keamanan** ([3652207](https://github.com/WapaTzy/0115_LabGear_PWS/commit/3652207)) - 2026-12-28
+- **Mengintegrasikan database cloud dan layanan Supabase pada backend LabGear** ([b02cc52](https://github.com/WapaTzy/0115_LabGear_PWS/commit/b02cc52)) - 2026-12-28
+- **Menambahkan dokumentasi deployment backend LabGear** ([cd4ecf9](https://github.com/WapaTzy/0115_LabGear_PWS/commit/cd4ecf9)) - 2026-12-28
+- **Memperbaiki pemuatan driver PostgreSQL pada deployment Vercel** ([a3bfe71](https://github.com/WapaTzy/0115_LabGear_PWS/commit/a3bfe71)) - 2026-12-28
+
+
+### Progres Terbaru
+
+- Migrasi delapan tabel database PostgreSQL ke Supabase.
+- Konfigurasi koneksi SSL dan Row Level Security.
+- Integrasi backend dengan Supabase Storage.
+- Pengujian otomatis: 6 tes lulus dan 0 gagal.
+- Perbaikan driver PostgreSQL untuk deployment Vercel.
+- Deployment backend LabGear ke Vercel.
+- Pengujian menyeluruh melalui API online menjadi tahap finalisasi.
+
+### Link Proyek
+
+- [Repository GitHub](https://github.com/WapaTzy/0115_LabGear_PWS)
+- [Backend Vercel](https://0115-lab-gear-pws.vercel.app)
+- [Swagger UI Online](https://0115-lab-gear-pws.vercel.app/api-docs/)
+- [Health API](https://0115-lab-gear-pws.vercel.app/api/health)
+
 
 ## 5. Status dan pengujian
 
@@ -76,7 +121,7 @@ Salin format ini untuk minggu berikutnya. Bagian ini masih berupa template.
 | Autentikasi, CRUDS, inspeksi, stok, bukti foto, API key dan chat lokal | Kode lokal tersedia |
 | Swagger dan OpenAPI | 49 operasi lokal |
 | OpenRouter | Integrasi opsional, belum diuji ke penyedia |
-| Supabase, penyimpanan cloud dan Vercel | Belum dideploy |
+| Supabase, penyimpanan cloud dan Vercel | Deployment Vercel berhasil; pengujian API online perlu dilengkapi |
 | Android, kamera dan pemindai QR | Dikerjakan di repo PAM terpisah |
 
 ```powershell
