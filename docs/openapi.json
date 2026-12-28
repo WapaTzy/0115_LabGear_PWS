@@ -1,0 +1,3928 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "LabGear / PWS",
+    "description": "Uji lokal • Login dengan akun demo, salin access_token ke Authorize tanpa awalan Bearer. Untuk katalog eksternal gunakan X-API-Key. ID dalam contoh perlu disesuaikan."
+  },
+  "components": {
+    "securitySchemes": {
+      "JWT": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Uji koneksi PostgreSQL",
+        "tags": [
+          "health"
+        ],
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "database": {
+                      "type": "string",
+                      "example": "connected"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Masuk",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "nim_nip": {
+                          "type": "string",
+                          "example": "MHS001"
+                        },
+                        "full_name": {
+                          "type": "string",
+                          "example": "Mahasiswa Uji"
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": "uji@example.test"
+                        },
+                        "phone_number": {
+                          "type": "string",
+                          "example": "08123456789"
+                        },
+                        "id": {
+                          "type": "integer",
+                          "example": 1
+                        },
+                        "role": {
+                          "type": "string",
+                          "example": "MAHASISWA"
+                        },
+                        "is_active": {
+                          "type": "boolean",
+                          "example": false
+                        }
+                      }
+                    },
+                    "access_token": {
+                      "type": "string",
+                      "example": "JWT"
+                    },
+                    "refresh_token": {
+                      "type": "string",
+                      "example": "token"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "laboran@labgear.test"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "Isi DEMO_PASSWORD dari .env"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "summary": "Daftar sebagai mahasiswa nonaktif",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "nim_nip": {
+                      "type": "string",
+                      "example": "MHS001"
+                    },
+                    "full_name": {
+                      "type": "string",
+                      "example": "Mahasiswa Uji"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "uji@example.test"
+                    },
+                    "phone_number": {
+                      "type": "string",
+                      "example": "08123456789"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "example": "MAHASISWA"
+                    },
+                    "is_active": {
+                      "type": "boolean",
+                      "example": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nim_nip": {
+                    "type": "string",
+                    "example": "MHS001"
+                  },
+                  "full_name": {
+                    "type": "string",
+                    "example": "Mahasiswa Uji"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "uji@example.test"
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "example": "08123456789"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "GantiPasswordDemo"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "summary": "Rotasi sesi",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "nim_nip": {
+                          "type": "string",
+                          "example": "MHS001"
+                        },
+                        "full_name": {
+                          "type": "string",
+                          "example": "Mahasiswa Uji"
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": "uji@example.test"
+                        },
+                        "phone_number": {
+                          "type": "string",
+                          "example": "08123456789"
+                        },
+                        "id": {
+                          "type": "integer",
+                          "example": 1
+                        },
+                        "role": {
+                          "type": "string",
+                          "example": "MAHASISWA"
+                        },
+                        "is_active": {
+                          "type": "boolean",
+                          "example": false
+                        }
+                      }
+                    },
+                    "access_token": {
+                      "type": "string",
+                      "example": "JWT"
+                    },
+                    "refresh_token": {
+                      "type": "string",
+                      "example": "token"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refresh_token": {
+                    "type": "string",
+                    "example": "token"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "summary": "Tutup sesi",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan hasil"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/me": {
+      "get": {
+        "summary": "Baca profil",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "nim_nip": {
+                      "type": "string",
+                      "example": "MHS001"
+                    },
+                    "full_name": {
+                      "type": "string",
+                      "example": "Mahasiswa Uji"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "uji@example.test"
+                    },
+                    "phone_number": {
+                      "type": "string",
+                      "example": "08123456789"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "example": "MAHASISWA"
+                    },
+                    "is_active": {
+                      "type": "boolean",
+                      "example": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Ubah profil",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "nim_nip": {
+                      "type": "string",
+                      "example": "MHS001"
+                    },
+                    "full_name": {
+                      "type": "string",
+                      "example": "Mahasiswa Uji"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "uji@example.test"
+                    },
+                    "phone_number": {
+                      "type": "string",
+                      "example": "08123456789"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "example": "MAHASISWA"
+                    },
+                    "is_active": {
+                      "type": "boolean",
+                      "example": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "full_name": {
+                    "type": "string",
+                    "example": "Nama Baru"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard": {
+      "get": {
+        "summary": "Jumlah tiket per status sesuai akses",
+        "tags": [
+          "dashboard"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "loans": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "example": "DIPINJAM"
+                          },
+                          "count": {
+                            "type": "integer",
+                            "example": 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "summary": "Daftar dan cari akun",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "nim_nip": {
+                        "type": "string",
+                        "example": "MHS001"
+                      },
+                      "full_name": {
+                        "type": "string",
+                        "example": "Mahasiswa Uji"
+                      },
+                      "email": {
+                        "type": "string",
+                        "example": "uji@example.test"
+                      },
+                      "phone_number": {
+                        "type": "string",
+                        "example": "08123456789"
+                      },
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "role": {
+                        "type": "string",
+                        "example": "MAHASISWA"
+                      },
+                      "is_active": {
+                        "type": "boolean",
+                        "example": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Tambah akun",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "nim_nip": {
+                      "type": "string",
+                      "example": "MHS001"
+                    },
+                    "full_name": {
+                      "type": "string",
+                      "example": "Mahasiswa Uji"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "uji@example.test"
+                    },
+                    "phone_number": {
+                      "type": "string",
+                      "example": "08123456789"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "example": "MAHASISWA"
+                    },
+                    "is_active": {
+                      "type": "boolean",
+                      "example": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nim_nip": {
+                    "type": "string",
+                    "example": "MHS001"
+                  },
+                  "full_name": {
+                    "type": "string",
+                    "example": "Mahasiswa Uji"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "uji@example.test"
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "example": "08123456789"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "GantiPasswordDemo"
+                  },
+                  "role": {
+                    "type": "string",
+                    "example": "MAHASISWA"
+                  },
+                  "is_active": {
+                    "type": "boolean",
+                    "example": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "summary": "Detail akun",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "nim_nip": {
+                      "type": "string",
+                      "example": "MHS001"
+                    },
+                    "full_name": {
+                      "type": "string",
+                      "example": "Mahasiswa Uji"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "uji@example.test"
+                    },
+                    "phone_number": {
+                      "type": "string",
+                      "example": "08123456789"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "example": "MAHASISWA"
+                    },
+                    "is_active": {
+                      "type": "boolean",
+                      "example": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Ubah akun",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "nim_nip": {
+                      "type": "string",
+                      "example": "MHS001"
+                    },
+                    "full_name": {
+                      "type": "string",
+                      "example": "Mahasiswa Uji"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "uji@example.test"
+                    },
+                    "phone_number": {
+                      "type": "string",
+                      "example": "08123456789"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "example": "MAHASISWA"
+                    },
+                    "is_active": {
+                      "type": "boolean",
+                      "example": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "is_active": {
+                    "type": "boolean",
+                    "example": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Hapus akun",
+        "tags": [
+          "users"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan hasil"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/categories": {
+      "get": {
+        "summary": "Daftar dan cari kategori",
+        "tags": [
+          "categories"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "example": "Periferal"
+                      },
+                      "lab_location": {
+                        "type": "string",
+                        "example": "Lab A"
+                      },
+                      "description": {
+                        "type": "string",
+                        "example": "Alat pendukung"
+                      },
+                      "icon_key": {
+                        "type": "string",
+                        "example": "item"
+                      },
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Tambah kategori",
+        "tags": [
+          "categories"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "Periferal"
+                    },
+                    "lab_location": {
+                      "type": "string",
+                      "example": "Lab A"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "Alat pendukung"
+                    },
+                    "icon_key": {
+                      "type": "string",
+                      "example": "item"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "Periferal"
+                  },
+                  "lab_location": {
+                    "type": "string",
+                    "example": "Lab A"
+                  },
+                  "description": {
+                    "type": "string",
+                    "example": "Alat pendukung"
+                  },
+                  "icon_key": {
+                    "type": "string",
+                    "example": "item"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/categories/{id}": {
+      "get": {
+        "summary": "Detail kategori",
+        "tags": [
+          "categories"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "Periferal"
+                    },
+                    "lab_location": {
+                      "type": "string",
+                      "example": "Lab A"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "Alat pendukung"
+                    },
+                    "icon_key": {
+                      "type": "string",
+                      "example": "item"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Ubah kategori",
+        "tags": [
+          "categories"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "Periferal"
+                    },
+                    "lab_location": {
+                      "type": "string",
+                      "example": "Lab A"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "Alat pendukung"
+                    },
+                    "icon_key": {
+                      "type": "string",
+                      "example": "item"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "Periferal baru"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Hapus kategori",
+        "tags": [
+          "categories"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan hasil"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/equipments": {
+      "get": {
+        "summary": "Daftar dan cari alat",
+        "tags": [
+          "equipments"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "available",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "category_id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "code": {
+                        "type": "string",
+                        "example": "NET-03"
+                      },
+                      "name": {
+                        "type": "string",
+                        "example": "Switch"
+                      },
+                      "brand_model": {
+                        "type": "string",
+                        "example": "Demo"
+                      },
+                      "total_stock": {
+                        "type": "integer",
+                        "example": 4
+                      },
+                      "condition_status": {
+                        "type": "string",
+                        "example": "BAIK"
+                      },
+                      "specifications_json": {
+                        "type": "object",
+                        "properties": {
+                          "port": {
+                            "type": "string",
+                            "example": "8"
+                          }
+                        }
+                      },
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "available_stock": {
+                        "type": "integer",
+                        "example": 4
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Tambah alat",
+        "tags": [
+          "equipments"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "category_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "code": {
+                      "type": "string",
+                      "example": "NET-03"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Switch"
+                    },
+                    "brand_model": {
+                      "type": "string",
+                      "example": "Demo"
+                    },
+                    "total_stock": {
+                      "type": "integer",
+                      "example": 4
+                    },
+                    "condition_status": {
+                      "type": "string",
+                      "example": "BAIK"
+                    },
+                    "specifications_json": {
+                      "type": "object",
+                      "properties": {
+                        "port": {
+                          "type": "string",
+                          "example": "8"
+                        }
+                      }
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "available_stock": {
+                      "type": "integer",
+                      "example": 4
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "category_id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "code": {
+                    "type": "string",
+                    "example": "NET-03"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Switch"
+                  },
+                  "brand_model": {
+                    "type": "string",
+                    "example": "Demo"
+                  },
+                  "total_stock": {
+                    "type": "integer",
+                    "example": 4
+                  },
+                  "condition_status": {
+                    "type": "string",
+                    "example": "BAIK"
+                  },
+                  "specifications_json": {
+                    "type": "object",
+                    "properties": {
+                      "port": {
+                        "type": "string",
+                        "example": "8"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/equipments/{id}": {
+      "get": {
+        "summary": "Detail alat",
+        "tags": [
+          "equipments"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "category_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "code": {
+                      "type": "string",
+                      "example": "NET-03"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Switch"
+                    },
+                    "brand_model": {
+                      "type": "string",
+                      "example": "Demo"
+                    },
+                    "total_stock": {
+                      "type": "integer",
+                      "example": 4
+                    },
+                    "condition_status": {
+                      "type": "string",
+                      "example": "BAIK"
+                    },
+                    "specifications_json": {
+                      "type": "object",
+                      "properties": {
+                        "port": {
+                          "type": "string",
+                          "example": "8"
+                        }
+                      }
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "available_stock": {
+                      "type": "integer",
+                      "example": 4
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Ubah alat",
+        "tags": [
+          "equipments"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "category_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "code": {
+                      "type": "string",
+                      "example": "NET-03"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Switch"
+                    },
+                    "brand_model": {
+                      "type": "string",
+                      "example": "Demo"
+                    },
+                    "total_stock": {
+                      "type": "integer",
+                      "example": 4
+                    },
+                    "condition_status": {
+                      "type": "string",
+                      "example": "BAIK"
+                    },
+                    "specifications_json": {
+                      "type": "object",
+                      "properties": {
+                        "port": {
+                          "type": "string",
+                          "example": "8"
+                        }
+                      }
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "available_stock": {
+                      "type": "integer",
+                      "example": 4
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "total_stock": {
+                    "type": "integer",
+                    "example": 5
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Hapus alat",
+        "tags": [
+          "equipments"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan hasil"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/loans": {
+      "get": {
+        "summary": "Daftar dan cari tiket",
+        "tags": [
+          "loans"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "equipment_id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "example": 2
+                      },
+                      "loan_date": {
+                        "type": "string",
+                        "example": "2027-01-03T03:00:00Z"
+                      },
+                      "due_date": {
+                        "type": "string",
+                        "example": "2027-01-05T03:00:00Z"
+                      },
+                      "purpose": {
+                        "type": "string",
+                        "example": "Praktikum jaringan"
+                      },
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "user_id": {
+                        "type": "integer",
+                        "example": 2
+                      },
+                      "ticket_code": {
+                        "type": "string",
+                        "example": "LG-contoh"
+                      },
+                      "status": {
+                        "type": "string",
+                        "example": "MENUNGGU_PERSETUJUAN"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Tambah tiket",
+        "tags": [
+          "loans"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "equipment_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "loan_date": {
+                      "type": "string",
+                      "example": "2027-01-03T03:00:00Z"
+                    },
+                    "due_date": {
+                      "type": "string",
+                      "example": "2027-01-05T03:00:00Z"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "example": "Praktikum jaringan"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "user_id": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "ticket_code": {
+                      "type": "string",
+                      "example": "LG-contoh"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "MENUNGGU_PERSETUJUAN"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "equipment_id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "example": 2
+                  },
+                  "loan_date": {
+                    "type": "string",
+                    "example": "2027-01-03T03:00:00Z"
+                  },
+                  "due_date": {
+                    "type": "string",
+                    "example": "2027-01-05T03:00:00Z"
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "example": "Praktikum jaringan"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/loans/{id}": {
+      "get": {
+        "summary": "Detail tiket",
+        "tags": [
+          "loans"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "equipment_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "loan_date": {
+                      "type": "string",
+                      "example": "2027-01-03T03:00:00Z"
+                    },
+                    "due_date": {
+                      "type": "string",
+                      "example": "2027-01-05T03:00:00Z"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "example": "Praktikum jaringan"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "user_id": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "ticket_code": {
+                      "type": "string",
+                      "example": "LG-contoh"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "MENUNGGU_PERSETUJUAN"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Ubah tiket",
+        "tags": [
+          "loans"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "equipment_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "loan_date": {
+                      "type": "string",
+                      "example": "2027-01-03T03:00:00Z"
+                    },
+                    "due_date": {
+                      "type": "string",
+                      "example": "2027-01-05T03:00:00Z"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "example": "Praktikum jaringan"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "user_id": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "ticket_code": {
+                      "type": "string",
+                      "example": "LG-contoh"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "MENUNGGU_PERSETUJUAN"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "purpose": {
+                    "type": "string",
+                    "example": "Uji jaringan"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Hapus tiket",
+        "tags": [
+          "loans"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan hasil"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inspections": {
+      "get": {
+        "summary": "Daftar dan cari catatan inspeksi",
+        "tags": [
+          "inspections"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "loan_id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "note": {
+                        "type": "string",
+                        "example": "Kabel lengkap"
+                      },
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "inspector_id": {
+                        "type": "integer",
+                        "example": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Tambah catatan inspeksi",
+        "tags": [
+          "inspections"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "loan_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "note": {
+                      "type": "string",
+                      "example": "Kabel lengkap"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "inspector_id": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "loan_id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "note": {
+                    "type": "string",
+                    "example": "Kabel lengkap"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inspections/{id}": {
+      "get": {
+        "summary": "Detail catatan inspeksi",
+        "tags": [
+          "inspections"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "loan_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "note": {
+                      "type": "string",
+                      "example": "Kabel lengkap"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "inspector_id": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Ubah catatan inspeksi",
+        "tags": [
+          "inspections"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "loan_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "note": {
+                      "type": "string",
+                      "example": "Kabel lengkap"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "inspector_id": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "example": "Baik"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Hapus catatan inspeksi",
+        "tags": [
+          "inspections"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan hasil"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/keys": {
+      "get": {
+        "summary": "Daftar dan cari API key",
+        "tags": [
+          "keys"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "example": "Postman"
+                      },
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Tambah API key",
+        "tags": [
+          "keys"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "example": "Postman"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "api_key": {
+                      "type": "string",
+                      "example": "lg_contoh"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "example": "Postman"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/keys/{id}": {
+      "get": {
+        "summary": "Detail API key",
+        "tags": [
+          "keys"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "example": "Postman"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Ubah API key",
+        "tags": [
+          "keys"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "example": "Postman"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "example": "Postman"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cabut API key",
+        "tags": [
+          "keys"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan hasil"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chatbot/history": {
+      "get": {
+        "summary": "Daftar dan cari riwayat",
+        "tags": [
+          "chatbot"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "question": {
+                        "type": "string",
+                        "example": "Ada router?"
+                      },
+                      "answer": {
+                        "type": "string",
+                        "example": "Router MikroTik (NET-01) • 3 unit tersedia"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chatbot/history/{id}": {
+      "get": {
+        "summary": "Detail riwayat",
+        "tags": [
+          "chatbot"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "question": {
+                      "type": "string",
+                      "example": "Ada router?"
+                    },
+                    "answer": {
+                      "type": "string",
+                      "example": "Router MikroTik (NET-01) • 3 unit tersedia"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Hapus riwayat",
+        "tags": [
+          "chatbot"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan hasil"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/loans/ticket/{code}": {
+      "get": {
+        "summary": "Cari tiket QR sebagai laboran",
+        "tags": [
+          "loans"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "equipment_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "loan_date": {
+                      "type": "string",
+                      "example": "2027-01-03T03:00:00Z"
+                    },
+                    "due_date": {
+                      "type": "string",
+                      "example": "2027-01-05T03:00:00Z"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "example": "Praktikum jaringan"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "user_id": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "ticket_code": {
+                      "type": "string",
+                      "example": "LG-contoh"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "MENUNGGU_PERSETUJUAN"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/loans/{id}/approve": {
+      "patch": {
+        "summary": "Serahkan dan kurangi stok",
+        "tags": [
+          "loans"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "equipment_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "loan_date": {
+                      "type": "string",
+                      "example": "2027-01-03T03:00:00Z"
+                    },
+                    "due_date": {
+                      "type": "string",
+                      "example": "2027-01-05T03:00:00Z"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "example": "Praktikum jaringan"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "user_id": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "ticket_code": {
+                      "type": "string",
+                      "example": "LG-contoh"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "DIPINJAM"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ticket_code": {
+                    "type": "string",
+                    "example": "LG-contoh"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/loans/{id}/reject": {
+      "patch": {
+        "summary": "Tolak pengajuan",
+        "tags": [
+          "loans"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "equipment_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "loan_date": {
+                      "type": "string",
+                      "example": "2027-01-03T03:00:00Z"
+                    },
+                    "due_date": {
+                      "type": "string",
+                      "example": "2027-01-05T03:00:00Z"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "example": "Praktikum jaringan"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "user_id": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "ticket_code": {
+                      "type": "string",
+                      "example": "LG-contoh"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "DITOLAK"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/loans/{id}/complete": {
+      "patch": {
+        "summary": "Verifikasi dan pulihkan stok",
+        "tags": [
+          "loans"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "equipment_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "loan_date": {
+                      "type": "string",
+                      "example": "2027-01-03T03:00:00Z"
+                    },
+                    "due_date": {
+                      "type": "string",
+                      "example": "2027-01-05T03:00:00Z"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "example": "Praktikum jaringan"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "user_id": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "ticket_code": {
+                      "type": "string",
+                      "example": "LG-contoh"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "SELESAI"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/loans/{id}/return-proof": {
+      "post": {
+        "summary": "Unggah foto maksimal 5 MB",
+        "tags": [
+          "loans"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "equipment_id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "loan_date": {
+                      "type": "string",
+                      "example": "2027-01-03T03:00:00Z"
+                    },
+                    "due_date": {
+                      "type": "string",
+                      "example": "2027-01-05T03:00:00Z"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "example": "Praktikum jaringan"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "user_id": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "ticket_code": {
+                      "type": "string",
+                      "example": "LG-contoh"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "MENUNGGU_VERIFIKASI"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "photo"
+                ],
+                "properties": {
+                  "photo": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Buka foto sebagai pemilik atau laboran",
+        "tags": [
+          "loans"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chatbot/chat": {
+      "post": {
+        "summary": "Tanyakan alat atau pinjaman saya",
+        "tags": [
+          "chatbot"
+        ],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "answer": {
+                      "type": "string",
+                      "example": "Router MikroTik (NET-01) • 3 unit tersedia"
+                    },
+                    "source": {
+                      "type": "string",
+                      "example": "lokal"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "example": "Ada router?"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/external/equipments": {
+      "get": {
+        "summary": "Baca katalog dengan API key",
+        "tags": [
+          "external"
+        ],
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "example": "NET-01"
+                      },
+                      "name": {
+                        "type": "string",
+                        "example": "Router MikroTik"
+                      },
+                      "condition_status": {
+                        "type": "string",
+                        "example": "BAIK"
+                      },
+                      "available_stock": {
+                        "type": "integer",
+                        "example": 3
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Permintaan gagal. Periksa status HTTP dan pesan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Keterangan kesalahan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
