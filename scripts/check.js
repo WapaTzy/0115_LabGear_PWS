@@ -80,8 +80,9 @@ async function check() {
     nim_nip: 'm02',
     email: 'uji@labgear.test',
     password: process.env.DEMO_PASSWORD,
-    role: 'LABORAN',
-    is_active: true,
+    role: 'MAHASISWA',
+    faculty: 'Fakultas Teknik',
+    study_program: 'Teknologi Informasi',
   })
   assert.equal(reg.role, 'MAHASISWA')
   assert.equal(reg.is_active, false)
@@ -90,7 +91,7 @@ async function check() {
   const other = (await login('uji')).access_token
   await get('users', s, 403)
   assert.equal((await get('users?search=uji', l)).length, 1)
-  assert.equal((await get('equipments', s)).length, 3)
+  assert.equal((await get('equipments', s)).length, 12)
   const cat = await post('categories', l, { name: 'Uji', lab_location: 'B' })
   await put('categories/' + cat.id, l, { description: 'Tes' })
   const eq = await post('equipments', l, {
@@ -108,7 +109,7 @@ async function check() {
   await request('GET', 'external/equipments', null, null, 200, key.api_key)
   await del('keys/' + key.id, s)
   await request('GET', 'external/equipments', null, null, 401, key.api_key)
-  const router = (await get('equipments?search=Router', s))[0]
+  const router = (await get('equipments?search=MikroTik', s))[0]
   const payload = {
     equipment_id: router.id,
     quantity: 2,
@@ -131,10 +132,10 @@ async function check() {
   )
   const stock = async () =>
     (await get('equipments/' + router.id, s)).available_stock
-  assert.equal(await stock(), 1)
+  assert.equal(await stock(), 8)
   assert.match(
-    (await post('chatbot/chat', s, { question: 'Ada router?' })).answer,
-    /1 unit/,
+    (await post('chatbot/chat', s, { question: 'Ada mikrotik?' })).answer,
+    /8 unit/,
   )
   await post('chatbot/chat', s, { question: 'stok menipis' }, 403)
   await del(path, s, 409)
@@ -165,7 +166,7 @@ async function check() {
   await del('inspections/' + note.id, l)
   await patch(path + '/complete', l, {})
   await patch(path + '/complete', l, {}, 409)
-  assert.equal(await stock(), 3)
+  assert.equal(await stock(), 10)
   const renewed = await post(
     'auth/refresh',
     null,

@@ -1,4 +1,5 @@
 const { db, User, Category, Equipment } = require('../models')
+const { seedLabTiUmy } = require('../services/seedData')
 const bcrypt = require('bcrypt')
 const fs = require('node:fs')
 async function init() {
@@ -15,45 +16,38 @@ async function init() {
     await db.query(fs.readFileSync('migrations/001_labgear.sql', 'utf8'), {
       transaction,
     })
-    for (const role of ['LABORAN', 'MAHASISWA']) {
-      const email = role.toLowerCase() + '@labgear.test'
-      await User.findOrCreate({
-        transaction,
-        where: { email },
-        defaults: {
-          full_name: 'Demo ' + role,
-          nim_nip: 'DEMO-' + role,
-          role,
-          password_hash,
-          is_active: true,
-        },
-      })
-    }
-    for (const [category, code, name, total] of [
-      ['Jaringan', 'NET-01', 'Router MikroTik', 3],
-      ['Jaringan', 'NET-02', 'LAN Tester', 2],
-      ['Mikrokontroler', 'IOT-01', 'Arduino Uno', 5],
-    ]) {
-      const [cat] = await Category.findOrCreate({
-        transaction,
-        where: { name: category },
-        defaults: { lab_location: 'Lab Informatika • Simulasi' },
-      })
-      await Equipment.findOrCreate({
-        transaction,
-        where: { code },
-        defaults: {
-          name,
-          category_id: cat.id,
-          total_stock: total,
-          available_stock: total,
-          condition_status: 'BAIK',
-          specifications_json: {},
-        },
-      })
-    }
+    await db.query(fs.readFileSync('migrations/003_umy_fields.sql', 'utf8'), {
+      transaction,
+    })
+    await User.findOrCreate({
+      transaction,
+      where: { email: 'laboran@labgear.test' },
+      defaults: {
+        full_name: 'Demo LABORAN',
+        nim_nip: 'DEMO-LABORAN',
+        role: 'LABORAN',
+        faculty: null,
+        study_program: null,
+        password_hash,
+        is_active: true,
+      },
+    })
+    await User.findOrCreate({
+      transaction,
+      where: { email: 'mahasiswa@labgear.test' },
+      defaults: {
+        full_name: 'Demo MAHASISWA',
+        nim_nip: 'DEMO-MAHASISWA',
+        role: 'MAHASISWA',
+        faculty: 'Fakultas Teknik',
+        study_program: 'Teknologi Informasi',
+        password_hash,
+        is_active: true,
+      },
+    })
+    await seedLabTiUmy({ Category, Equipment }, transaction)
   })
-  console.log('Skema siap. Dua akun demo dan tiga alat simulasi tersedia.')
+  console.log('Skema siap. Dua akun demo dan 6 Lab / 12 alat Lab Informatika UMY tersedia.')
 }
 if (require.main === module)
   init()

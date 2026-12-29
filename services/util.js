@@ -38,6 +38,8 @@ const publicUser = (u) =>
     'email',
     'nim_nip',
     'phone_number',
+    'faculty',
+    'study_program',
     'role',
     'is_active',
   ])

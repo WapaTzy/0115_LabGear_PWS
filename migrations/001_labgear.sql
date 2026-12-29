@@ -2,6 +2,7 @@
 CREATE TABLE IF NOT EXISTS users (
  id serial PRIMARY KEY, nim_nip varchar(30) UNIQUE NOT NULL, full_name varchar(100) NOT NULL,
  email varchar(150) UNIQUE NOT NULL CHECK(email=lower(email)), phone_number varchar(20),
+ faculty varchar(100), study_program varchar(100),
  password_hash varchar(255) NOT NULL, role text NOT NULL DEFAULT 'MAHASISWA' CHECK(role IN ('MAHASISWA','LABORAN')),
  is_active boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now()
 );

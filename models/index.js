@@ -10,7 +10,7 @@ function model(name, fields) {
   return db.define(name, attributes)
 }
 const User = model('users', {
-  TEXT: 'nim_nip full_name email phone_number password_hash role',
+  TEXT: 'nim_nip full_name email phone_number faculty study_program password_hash role',
   BOOLEAN: 'is_active',
 })
 const Category = model('categories', {

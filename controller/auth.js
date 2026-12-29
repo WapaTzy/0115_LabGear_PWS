@@ -16,13 +16,22 @@ async function password(v) {
   return bcrypt.hash(v, 12)
 }
 async function account(b, admin) {
-  const role = admin ? (b.role ?? 'MAHASISWA') : 'MAHASISWA'
+  const requestedRole = b.role ?? 'MAHASISWA'
+  check(
+    admin || requestedRole === 'MAHASISWA',
+    403,
+    'Akun laboran harus dibuat oleh administrator.',
+  )
+  const role = admin ? requestedRole : 'MAHASISWA'
   check(['MAHASISWA', 'LABORAN'].includes(role), 400, 'Role tidak valid.')
   return {
     email: email(b.email),
     nim_nip: str(b.nim_nip, 30),
     full_name: str(b.full_name, 100),
     phone_number: b.phone_number ? str(b.phone_number, 20) : null,
+    faculty: role === 'MAHASISWA' && b.faculty ? str(b.faculty, 100) : null,
+    study_program:
+      role === 'MAHASISWA' && b.study_program ? str(b.study_program, 100) : null,
     password_hash: await password(b.password),
     role,
     is_active: admin && b.is_active === true,

@@ -67,6 +67,10 @@ async function values(name, b, u, row, t) {
     if (b.full_name !== undefined) data.full_name = str(b.full_name, 100)
     if (b.phone_number !== undefined)
       data.phone_number = str(b.phone_number, 20)
+    if (b.faculty !== undefined && (b.role ?? row.role) === 'MAHASISWA')
+      data.faculty = b.faculty ? str(b.faculty, 100) : null
+    if (b.study_program !== undefined && (b.role ?? row.role) === 'MAHASISWA')
+      data.study_program = b.study_program ? str(b.study_program, 100) : null
     if (b.password !== undefined)
       data.password_hash = await password(b.password)
     if (admin(u) && row.id !== u.id) {
@@ -75,6 +79,10 @@ async function values(name, b, u, row, t) {
       if (b.role !== undefined) {
         check(['MAHASISWA', 'LABORAN'].includes(b.role), 400, 'Role salah.')
         data.role = b.role
+        if (b.role === 'LABORAN') {
+          data.faculty = null
+          data.study_program = null
+        }
       }
       if (b.is_active !== undefined) {
         check(typeof b.is_active === 'boolean', 400, 'is_active harus boolean.')
