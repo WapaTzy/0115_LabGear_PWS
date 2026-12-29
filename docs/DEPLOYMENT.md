@@ -39,7 +39,9 @@ Lakukan tes lokal sebelum mengganti konfigurasi ke cloud. Tes integrasi hanya un
 node scripts/cloud-init.js
 ```
 
-Skrip memigrasikan delapan tabel, mengaktifkan RLS dan menutup akses tabel langsung dari role anon/authenticated. Server Express memakai kredensial PostgreSQL sendiri. Skrip membuat akun laboran dengan CLOUD_ADMIN_EMAIL dan CLOUD_ADMIN_PASSWORD serta tiga alat simulasi. Akun yang sudah ada tidak direset. Jangan jalankan npm run db:init pada cloud. Periksa delapan tabel pada Table Editor. Setelah sukses, hapus CLOUD_ADMIN_PASSWORD dari env jika sudah disimpan dengan aman di password manager.
+Skrip memigrasikan delapan tabel, mengaktifkan RLS dan menutup akses tabel langsung dari role anon/authenticated. Server Express memakai kredensial PostgreSQL sendiri. Skrip membuat akun laboran dengan CLOUD_ADMIN_EMAIL dan CLOUD_ADMIN_PASSWORD serta enam kategori dan dua belas alat katalog. Akun yang sudah ada tidak direset. Jangan jalankan npm run db:init pada cloud. Periksa delapan tabel pada Table Editor. Setelah sukses, hapus CLOUD_ADMIN_PASSWORD dari env jika sudah disimpan dengan aman di password manager.
+
+Jika project Supabase sudah pernah diinisialisasi oleh versi LabGear sebelumnya, jalankan isi `migrations/003_umy_fields.sql` sekali melalui Supabase SQL Editor sebelum deploy versi terbaru. Migrasi ini menambahkan kolom fakultas dan program studi secara idempoten; tanpa kolom tersebut, pembacaan akun akan gagal.
 
 ## 4. Penyimpanan foto cloud
 
